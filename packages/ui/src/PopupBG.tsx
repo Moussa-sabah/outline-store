@@ -5,9 +5,9 @@ interface Props {
 
 }
 
-export default function PopupBG({close}:Props) {
+export default function PopupBG({ close }: Props) {
     return (
-        <div onClick={close} className={`z-10 fixed top-0 left-0 w-full h-screen backdrop-blur-sm bg-black/40 cursor-pointer `} />
+        <div onClick={close} className={`z-20 fixed top-0 left-0 w-full h-screen bg-black/30 cursor-pointer `} />
 
     )
 }
