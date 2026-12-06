@@ -23,7 +23,11 @@ export default function Header() {
     }
 
     const [sidebar, setSidebar] = useState(false)
+    const [accountSide, setAccountSide] = useState(false)
 
+    function reset() {
+        setAccountSide(false)
+    }
 
     return (
         <main className=" flex items-center relative justify-between px-5 sm:px-10 lg:px-20 h-18 w-full  border border-borders/60 ">
@@ -50,8 +54,8 @@ export default function Header() {
                 </div>
 
             </div>
-            {sidebar && <PopupBG close={() => setSidebar(false)} />}
-            <Sidebar show={sidebar} />
+            {sidebar && <PopupBG close={() => setSidebar(false)} reset={reset} />}
+            <Sidebar show={sidebar} accountSide={accountSide} toggleAccountSide={() => setAccountSide(prev => !prev)} />
         </main>
     )
 }
