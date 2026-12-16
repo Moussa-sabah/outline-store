@@ -9,10 +9,12 @@ import { useRouter } from "next/navigation"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faSpinner } from "@fortawesome/free-solid-svg-icons"
 import Image from "next/image"
+import { useModeStore } from "@/stores/mode"
 
 
 export default function SignIn() {
 
+    const mode = useModeStore(state => state.mode)
     const router = useRouter()
     const signIn = useCustomerStore((state) => state.signIn)
     const signWithGoogle = useCustomerStore(state => state.signWithGoogle)
@@ -60,7 +62,7 @@ export default function SignIn() {
 
                     <h1 className="text-xl md:text-2xl font-semibold text-center pb-3">أهلاً بك مجدداً</h1>
 
-                    <button onClick={signWithGoogle} type="button" className="border border-borders hover:bg-whiteButtonsHover px-3 h-11 rounded-md cursor-pointer flex items-center justify-center gap-2 ">
+                    <button onClick={signWithGoogle} type="button" className={`border border-borders ${mode === 'light' ? 'hover:bg-whiteButtonsHover' : 'hover:border-white'} transition-all px-3 h-11 rounded-md cursor-pointer flex items-center justify-center gap-2 `}>
                         <div className="w-5">
                             <Image alt="" src='google-color-svgrepo-com.svg' width={800} height={800} />
                         </div>
@@ -68,7 +70,7 @@ export default function SignIn() {
                     </button>
                     <div className="  flex justify-center relative">
                         <hr className="text-borders/70 w-full" />
-                        <p className=" absolute -translate-y-1/2 bg-white w-8 text-center">أو</p>
+                        <p className={`absolute -translate-y-1/2 ${mode === 'light' ? 'bg-white' : 'bg-primary'} w-8 text-center`}>أو</p>
                     </div>
                     <div className="flex flex-col flex-1 gap-2 ">
                         <label>البريد الإلكتروني</label>
@@ -77,12 +79,12 @@ export default function SignIn() {
                     <div className="flex flex-col flex-1 gap-2 ">
                         <label>كلمة المرور</label>
                         <input required onChange={(e) => setPassword(e.target.value)} type="text" className=" outline-none px-3 h-11 border border-borders rounded-md" />
-                        <Link href='/forgot-password' className="text-secondary text-xs border-b w-fit border-borders hover:text-primary">نسيت كلمة المرور؟</Link>
+                        <Link href='/forgot-password' className={`${mode === 'light' ? 'text-secondary hover:text-primary' : 'text-white/70 hover:text-white'} text-xs border-b w-fit border-borders `}>نسيت كلمة المرور؟</Link>
                     </div>
 
                     {loading ?
                         <p className='bg-primary text-white  h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
-                        <Button type="submit" title="تسجيل الدخول" bg="primary" textColor="white" height="44" textSize="16" />}
+                        <Button type="submit" title="تسجيل الدخول" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} height="44" textSize="16" />}
 
                     <p className="text-center font-normal">ليس لديك حساب؟ <Link href='/sign-up' className="font-semibold">إنشاء حساب</Link></p>
                     <Message show={showMessage} text={messageText} bg={messageBg} />

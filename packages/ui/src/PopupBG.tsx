@@ -2,17 +2,13 @@
 
 interface Props {
     close: () => void
-    reset: () => void
 }
 
-export default function PopupBG({ close, reset }: Props) {
+export default function PopupBG({ close }: Props) {
 
-    function closePopupBG() {
-        close()
-        reset()
-    }
+
     return (
-        <div onClick={closePopupBG} className={`z-20 fixed top-0 left-0 w-full h-screen bg-black/30 cursor-pointer `} />
+        <div onClick={close} className={`z-20 fixed top-0 left-0 w-full h-screen bg-black/30 cursor-pointer `} />
 
     )
 }

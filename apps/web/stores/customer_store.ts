@@ -56,7 +56,6 @@ export const useCustomerStore = create<UserState>()(
       signWithGoogle: async () => {
         const supabase = createClient();
         try {
-          console.log("ues");
           const { error: signError } = await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {

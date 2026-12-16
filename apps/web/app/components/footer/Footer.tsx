@@ -1,13 +1,15 @@
-
+'use client'
 import { CiFacebook } from "react-icons/ci";
 import { IoLogoInstagram } from "react-icons/io5";
 import { FaWhatsapp } from "react-icons/fa";
 import { AiOutlinePhone } from "react-icons/ai";
 import Link from "next/link";
 import Image from "next/image";
+import { useModeStore } from "@/stores/mode";
 export default function Footer() {
 
 
+    const mode = useModeStore(state => state.mode)
     const phoneNumber = "9647819100688";
 
     const message = 'مرحباً Outline، لدي استفسار';
@@ -17,15 +19,16 @@ export default function Footer() {
 
 
 
+
     return (
-        <main className=" flex items-center flex-col gap-10   text-primary border-t border-borders/60 px-5 sm:px-10 lg:px-20 py-10 ">
+        <main className=" flex items-center flex-col gap-10   border-t border-borders/60 px-5 sm:px-10 lg:px-20 py-10 ">
             <div className="flex flex-col items-center md:flex-row md:items-start  gap-6 md:gap-12">
 
 
                 <div className=" flex items-center md:items-start flex-col gap-4">
 
 
-                    <Image alt='' width={1000} height={1000}  src="/images/0x7v7Mb8DIDJ8Q4BYqRToX_1794457929545_na1fn_L2hvbWUvdWJ1bnR1L291dGxpbmUtbG9nby1jaXJjbGUtaWNvbi00NjQzNDEtdGlnaHQ.webp"  className="w-25  object-contain" />
+                    <Image alt='' width={1000} height={1000} src={`/images/${mode === 'light' ? '0x7v7Mb8DIDJ8Q4BYqRToX_1794457929545_na1fn_L2hvbWUvdWJ1bnR1L291dGxpbmUtbG9nby1jaXJjbGUtaWNvbi00NjQzNDEtdGlnaHQ.webp' : 'outline-logo-white-transparent.png'}`} className="w-25  object-contain" />
 
                     <p className=" text-center md:text-start text-sm md:w-90">وجهتك الموثوقة لشراء الساعات الأصلية. تشكيلات مختارة بعناية لتناسب مختلف الأذواق .</p>
                 </div>

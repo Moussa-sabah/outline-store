@@ -8,22 +8,27 @@
 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 input[type="number"] {
-    -moz-appearance: textfield;
+  -moz-appearance: textfield;
 }
 
-input{
-    outline: none;
+input {
+  outline: none;
 }
 
 
 
-@layer base {
-  body {
-    font-family: 'Cairo', sans-serif;
-  }
+
+body {
+  font-family: 'Cairo', sans-serif;
+}
+
+
+html.darkMode body {
+  background-color: #464341;
+  color: white;
 }

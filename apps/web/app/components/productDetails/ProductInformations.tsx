@@ -4,6 +4,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { Product } from "@repo/types";
 import { useCustomerStore } from "@/stores/customer_store";
 import Link from "next/link";
+import { useModeStore } from "@/stores/mode";
 
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 export default function ProductInformations({ product }: Props) {
 
+    const mode = useModeStore(state => state.mode)
     const wishlistItemsForCurrentUser = useCustomerStore(state => state.currentUser?.wishlist)
     const wishlistItems = useCustomerStore(state => state.wishlistItems)
     const addProductToWishlist = useCustomerStore(state => state.addProductToWishlist)
@@ -46,12 +48,12 @@ export default function ProductInformations({ product }: Props) {
 
             <div className="flex items-center gap-4">
                 <p className="text-2xl md:text-3xl font-semibold ">{product?.final_price.toLocaleString('en-US')} د.ع</p>
-                {product.discount !== 0 && <>    <p className="text-lg md:text-xl opacity-50 line-through">{product?.original_price.toLocaleString('en-US')}</p>
+                {product.discount !== 0 && <>    <p className={`${mode === 'light' ? 'text-secondaryLight' : 'text-secondaryDark'} text-lg md:text-xl line-through font-light`}>{product?.original_price.toLocaleString('en-US')}</p>
                     <p className="text-xs md:text-sm bg-white text-[#00cc2c] border border-[#00cc2c] px-2 py-0.5 rounded-full font-semibold">حفظ {product?.discount}%</p></>}
             </div>
-            <div className="text-secondary  text-sm flex items-center gap-1 font-semibold">
+            <div className={` text-sm flex items-center gap-1 font-semibold`}>
                 <FiBox className="md:text-[16px]" />
-                <p>القطع المتبقية:<span className="text-primary "> {product?.quantity} </span></p>
+                <p>القطع المتبقية: {product?.quantity}</p>
             </div>
 
 
@@ -64,11 +66,11 @@ export default function ProductInformations({ product }: Props) {
             </div>
 
             <div className="flex gap-2 md:gap-5 text-[15px] md:text-lg">
-                <button onClick={handleWhatsappOrdrt} className="flex-1 bg-primary text-white rounded-md py-2    hover:opacity-80 transition-all flex items-center justify-center gap-2  ">
+                <button onClick={handleWhatsappOrdrt} className={`flex-1 ${mode === 'light' ? 'bg-primary text-white' : 'bg-white text-primary font-semibold'} rounded-md py-2    hover:opacity-80 transition-all flex items-center justify-center gap-2 `}>
                     اطلبها الآن
                     <FaWhatsapp className="text-lg" />
                 </button>
-                <button onClick={handleAddProductToWishlist} className="flex-1 bg-white border-secondaryButtons font-semibold border py-2 rounded-lg  cursor-pointer   hover:border-primary transition-all flex items-center justify-center gap-3 ">
+                <button onClick={handleAddProductToWishlist} className={`${mode === 'light' ? 'hover:opacity-70' : 'hover:opacity-80'} flex-1 bg-white text-primary  font-semibold border py-2 rounded-lg  cursor-pointer    transition-all flex items-center justify-center gap-3 `}>
                     إضافة للمفضلة
                     {wishlistItemsForCurrentUser?.includes(product?.id) || wishlistItems.includes(product?.id) ? <GoHeartFill className="text-lg  text-redColor" /> : <GoHeart className=" text-lg  text-redColor " />}
                 </button>

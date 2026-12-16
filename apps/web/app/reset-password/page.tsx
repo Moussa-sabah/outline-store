@@ -10,9 +10,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import { useCustomerStore } from '@/stores/customer_store'
 import { useRouter } from 'next/navigation'
+import { useModeStore } from '@/stores/mode'
 
 export default function ResetPassword() {
 
+    const mode = useModeStore(state => state.mode)
     const router = useRouter()
     const [loading, setLoading] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<string>('')
@@ -62,7 +64,7 @@ export default function ResetPassword() {
                     </div>
                     {loading ?
                         <p className='bg-primary text-white  h-11  rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
-                        <Button type="submit" title="حفظ" bg="primary" textColor="white" height="44" textSize="16" />}
+                        <Button type="submit" title="حفظ" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} height="44" textSize="16" />}
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
             </div>

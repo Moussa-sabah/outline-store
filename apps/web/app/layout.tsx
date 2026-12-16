@@ -4,6 +4,7 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Footer from "./components/footer/Footer";
+import ModeSync from "./components/ModeSync";
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="rtl" className={cn("font-sans", geist.variable)}>
       <body className="flex flex-col gap-30 bg-white   text-primary" suppressHydrationWarning>
-        
+        <ModeSync />
         {children}
         <Footer />
       </body>

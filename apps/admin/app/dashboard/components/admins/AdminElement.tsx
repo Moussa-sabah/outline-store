@@ -53,7 +53,7 @@ export default function AdminElement({ checkedAll, admin, refresh }: Props) {
         year: 'numeric'
       })}</p>
       <button onClick={() => setShowDeleteModal(true)} className="flex-1 text-center text-sm"><FontAwesomeIcon icon={faTrashCan} className="w-4 h-4 text-red-400 hover:scale-110 cursor-pointer" /></button>
-      {showDeleteModal && <PopupBG close={() => setShowDeleteModal(false)} />}
+      {/* {showDeleteModal && <PopupBG close={() => setShowDeleteModal(false)} />} */}
       <ConfirmModal show={showDeleteModal} buttonTitle='delete' buttonColor='redColor' doing={fetchDeleteAdminByManager} />
     </div>
   )

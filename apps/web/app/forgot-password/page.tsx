@@ -7,10 +7,12 @@ import { Button, Message } from '@repo/ui'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import { useCustomerStore } from '@/stores/customer_store'
+import { useModeStore } from '@/stores/mode'
 
 
 export default function ForgotPassword() {
 
+    const mode = useModeStore(state=>state.mode)
     const [loading, setLoading] = useState<boolean>(false)
     const [email, setEmail] = useState<string>('')
     const sendResetPasswordLink = useCustomerStore(state => state.sendResetPasswordLink)
@@ -65,7 +67,7 @@ export default function ForgotPassword() {
 
                     {loading ?
                         <p className='bg-primary text-white  h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
-                        <Button type="submit" title="متابعة" bg="primary" textColor="white" height="44" textSize="16" />}
+                        <Button type="submit" title="متابعة" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} height="44" textSize="16" />}
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
             </div>

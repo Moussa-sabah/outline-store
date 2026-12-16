@@ -13,11 +13,13 @@ interface Props {
     product: Product
 }
 import { FaWhatsapp } from "react-icons/fa";
+import { useModeStore } from "@/stores/mode";
 
 export default function ProductElement({ product }: Props) {
 
     const addProductToWishlist = useCustomerStore(state => state.addProductToWishlist)
     // const addProductToCart = useCartItemStore(state => state.addProductToCart)
+    const mode = useModeStore(state => state.mode)
     const getProductImages = useProductStore(state => state.getProductImages)
     const [productImage, setProductImage] = useState<string | null>(null)
 
@@ -32,6 +34,7 @@ export default function ProductElement({ product }: Props) {
     //     const response = await addProductToCart(newCartItem)
     //     console.log(response.message)
     // }
+
 
 
 
@@ -50,14 +53,14 @@ export default function ProductElement({ product }: Props) {
     }, [setProductImage, getProductImages, product.id])
 
     return (
-        <Link href={`/product-details/${product.id}`} className=" w-full flex flex-col gap-5 border p-3.5 sm:p-4 xl:p-5 rounded-lg border-borders">
-            <div className="relative rounded-md flex items-center justify-center  h-30 productImageH:h-35 xs_sm:h-40 sm:h-50 md:h-55 xl:h-60">
-                {product.discount !== 0 && <p className="bg-redColor text-white  absolute top-0 left-0 px-2 py-1 text-xs md:text-[13px] flex items-center justify-center font-bold rounded-md ">{product.discount}%-</p>}
+        <Link href={`/product-details/${product.id}`} className=" w-full flex flex-col gap-5 border p-3.5 sm:p-4 xl:p-5 rounded-lg relative border-borders">
+           
+                {product.discount !== 0 && <p className="bg-redColor text-white  absolute top-1 left-1 px-2 py-1 text-xs md:text-[13px] flex items-center justify-center font-bold rounded-sm ">{product.discount}%-</p>}
 
-                {productImage && <Image width={800} height={800} alt='' className="  w-full h-full object-contain rounded-lg" src={productImage} />}
+                {productImage && <Image width={800} height={800} alt='' className="  w-full  h-30 500:h-35 xs_sm:h-40 sm:h-50 md:h-55 xl:h-60 object-cover rounded-xl" src={productImage} />}
 
 
-            </div>
+         
 
             <div className="flex flex-col gap-2">
 
@@ -72,7 +75,7 @@ export default function ProductElement({ product }: Props) {
 
                 <div className="flex flex-col gap-1">
                     <p className="  lg:text-lg ">{product.final_price.toLocaleString('en-US')} د.ع</p>
-                    {product.discount !== 0 && <p className="text-secondary line-through">{product.original_price.toLocaleString('en-US')}</p>}
+                    {product.discount !== 0 && <p className={`${mode === 'light' ? 'text-secondary' : 'text-secondaryDark '} line-through font-extralight`}>{product.original_price.toLocaleString('en-US')}</p>}
                 </div>
             </div>
 

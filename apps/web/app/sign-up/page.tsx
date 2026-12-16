@@ -9,9 +9,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faSpinner } from "@fortawesome/free-solid-svg-icons"
 
 import Image from "next/image"
+import { useModeStore } from "@/stores/mode"
 
 export default function Signup() {
 
+    const mode = useModeStore(state => state.mode)
     const signUp = useCustomerStore((state) => state.signUp)
     const signWithGoogle = useCustomerStore((state) => state.signWithGoogle)
     const [name, setName] = useState('')
@@ -61,7 +63,7 @@ export default function Signup() {
 
                     <h1 className="text-xl md:text-2xl font-semibold text-center pb-3">إنشاء حساب جديد</h1>
 
-                    <button type="button" onClick={signWithGoogle} className="border border-borders hover:bg-whiteButtonsHover px-3 h-11 rounded-md cursor-pointer flex items-center justify-center gap-2 ">
+                    <button type="button" onClick={signWithGoogle} className={`border border-borders ${mode === 'light' ? 'hover:bg-whiteButtonsHover' : 'hover:border-white'} transition-all px-3 h-11 rounded-md cursor-pointer flex items-center justify-center gap-2 `}>
                         <div className="w-5">
                             <Image alt="" src='google-color-svgrepo-com.svg' width={800} height={800} />
                         </div>
@@ -69,7 +71,7 @@ export default function Signup() {
                     </button>
                     <div className="  flex justify-center relative">
                         <hr className="text-borders/70 w-full" />
-                        <p className=" absolute -translate-y-1/2 bg-white w-8 text-center">أو</p>
+                        <p className={`absolute -translate-y-1/2 ${mode === 'light' ? 'bg-white' : 'bg-primary'} w-8 text-center`}>أو</p>
                     </div>
                     <div className="flex flex-col flex-1 gap-1 ">
                         <label>الأسم الكامل</label>
@@ -88,11 +90,11 @@ export default function Signup() {
                     </div>
 
 
-             
-                        {loading ?
-                            <p className='bg-primary text-white h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
-                            <Button type="submit" title="إنشاء الحساب" bg="primary" textColor="white" fullWidth="full" height="44" textSize="16" />}
-                
+
+                    {loading ?
+                        <p className='bg-primary text-white h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
+                        <Button type="submit" title="إنشاء الحساب" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} fullWidth="full" height="44" textSize="16" />}
+
                     <p className="text-center font-normal ">لديك حساب بالفعل؟ <Link href='/sign-in' className="font-semibold">تسجيل الدخول</Link></p>
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
