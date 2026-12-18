@@ -31,9 +31,9 @@ export default function Favourite() {
     return (
         <main className="flex flex-col min-h-screen">
             <Header />
-            <div className="px-5 sm:px-10 lg:px-20 flex flex-col gap-8 py-10 md:py-15  flex-1">
+            <div className="px-5 sm:px-10 lg:px-20 flex flex-col gap-8 py-10 md:py-15   flex-1">
                 <h1 className="text-xl md:text-3xl  ">قائمة المفضلة</h1>
-                {wishlistProducts?.length ? <ProductsList products={wishlistProducts as Product[]} /> : <div className="flex-1 flex items-center justify-center">
+                {wishlistProducts?.length ? <ProductsList products={wishlistProducts as Product[]} /> : <div className="flex-1 flex items-center  justify-center">
                     <p className=" text-center text-lg md:text-xl ">{loading ? 'جاري التحميل...' : 'قائمة المفضلة لديك فارغة حالياً'}</p></div>}
 
             </div>

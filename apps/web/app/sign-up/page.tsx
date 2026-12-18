@@ -58,8 +58,7 @@ export default function Signup() {
     return (
         <main className="flex flex-col  min-h-screen    items-center">
             <Header />
-            <div className="flex-1 flex items-center justify-center w-full">
-                <form onSubmit={handleSubmit} className="font-semibold text-sm md:text-[16px] w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center   gap-6  ">
+                <form onSubmit={handleSubmit} className="font-semibold py-15 text-sm md:text-[16px] w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center   gap-6  ">
 
                     <h1 className="text-xl md:text-2xl font-semibold text-center pb-3">إنشاء حساب جديد</h1>
 
@@ -95,10 +94,10 @@ export default function Signup() {
                         <p className='bg-primary text-white h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
                         <Button type="submit" title="إنشاء الحساب" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} fullWidth="full" height="44" textSize="16" />}
 
-                    <p className="text-center font-normal ">لديك حساب بالفعل؟ <Link href='/sign-in' className="font-semibold">تسجيل الدخول</Link></p>
+                    <p className="text-center font-normal ">لديك حساب بالفعل؟ <Link href='/sign-in' className="font-semibold hover:opacity-70 transition-all">تسجيل الدخول</Link></p>
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
-            </div>
+      
         </main>
     )
 }

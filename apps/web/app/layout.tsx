@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="rtl" className={cn("font-sans", geist.variable)}>
-      <body className="flex flex-col gap-30 bg-white   text-primary" suppressHydrationWarning>
+      <body className="flex flex-col  bg-white   text-primary" suppressHydrationWarning>
         <ModeSync />
         {children}
         <Footer />

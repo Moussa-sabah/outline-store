@@ -41,7 +41,7 @@ export default function ProductInformations({ product }: Props) {
     return (
         <div className="w-full flex-1 flex flex-col gap-4 md:gap-6  lg_xl:gap-8 lg_xl:border  border-borders lg_xl:p-8 rounded-2xl ">
             <p
-                className="  text-xs sm:text-[13px] md:text-[16px]  capitalize "> {product.gender === 'women' ? 'نسائي' : product.gender === 'men' ? 'رجالي' : 'أطفال'} / {product.brand}
+                className="     capitalize "> {product.gender === 'women' ? 'نسائي' : product.gender === 'men' ? 'رجالي' : 'أطفال'} / {product.brand}
             </p>
 
             <h1 className="text-2xl md:text-3xl  font-semibold">{product?.title}</h1>

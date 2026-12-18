@@ -50,8 +50,8 @@ export default function ResetPassword() {
     return (
         <div className='flex flex-col items-center  min-h-screen'>
             <Header />
-            <div className='w-full flex-1  flex items-center justify-center'>
-                <form onSubmit={handleSubmit} className="font-semibold w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center   gap-6 ">
+
+                <form onSubmit={handleSubmit} className="py-15 font-semibold w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center   gap-6 ">
                     <div className='pb-3 flex flex-col gap-4 items-center'>
                         <h1 className="text-xl md:text-2xl font-semibold  ">إعادة تعيين كلمة المرور</h1>
                         <p className='text-xs md:text-[16px] text-center'>يرجى إدخال كلمة المرور الجديدة لحسابك أدناه</p>
@@ -67,7 +67,7 @@ export default function ResetPassword() {
                         <Button type="submit" title="حفظ" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} height="44" textSize="16" />}
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
-            </div>
+       
         </div>
     )
 }

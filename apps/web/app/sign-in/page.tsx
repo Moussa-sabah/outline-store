@@ -55,10 +55,10 @@ export default function SignIn() {
     }
 
     return (
-        <main className="flex flex-col   min-h-screen   items-center">
+        <main className="flex flex-col   min-h-screen   items-center ">
             <Header />
-            <div className="w-full flex-1 flex items-center justify-center">
-                <form onSubmit={handleSubmit} className=" text-sm md:text-[16px] w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center font-semibold   gap-6   ">
+  
+                <form onSubmit={handleSubmit} className="  py-15 text-sm md:text-[16px] w-full px-5 xxs_xs:px-10 xs_sm:w-10/12 xs_sm:px-0  sm:w-9/12 md:w-7/12  lg:w-5/12 xl:w-1/4 flex flex-col  justify-center font-semibold   gap-6   ">
 
                     <h1 className="text-xl md:text-2xl font-semibold text-center pb-3">أهلاً بك مجدداً</h1>
 
@@ -79,17 +79,17 @@ export default function SignIn() {
                     <div className="flex flex-col flex-1 gap-2 ">
                         <label>كلمة المرور</label>
                         <input required onChange={(e) => setPassword(e.target.value)} type="text" className=" outline-none px-3 h-11 border border-borders rounded-md" />
-                        <Link href='/forgot-password' className={`${mode === 'light' ? 'text-secondary hover:text-primary' : 'text-white/70 hover:text-white'} text-xs border-b w-fit border-borders `}>نسيت كلمة المرور؟</Link>
+                        <Link href='/forgot-password' className={`${mode === 'light' ? 'text-secondaryLight  hover:text-primary' : 'text-secondaryDark hover:text-white'} transition-all text-xs border-b w-fit border-borders `}>نسيت كلمة المرور؟</Link>
                     </div>
 
                     {loading ?
                         <p className='bg-primary text-white  h-11 rounded-md flex items-center justify-center '> <FontAwesomeIcon icon={faSpinner} className='animate-spin' /></p> :
                         <Button type="submit" title="تسجيل الدخول" bg={mode === 'light' ? 'primary' : 'white'} textColor={mode === 'light' ? 'white' : 'primary'} height="44" textSize="16" />}
 
-                    <p className="text-center font-normal">ليس لديك حساب؟ <Link href='/sign-up' className="font-semibold">إنشاء حساب</Link></p>
+                    <p className="text-center font-normal">ليس لديك حساب؟ <Link href='/sign-up' className="font-semibold hover:opacity-70 transition-all">إنشاء حساب</Link></p>
                     <Message show={showMessage} text={messageText} bg={messageBg} />
                 </form>
-            </div>
+        
         </main>
     )
 }
