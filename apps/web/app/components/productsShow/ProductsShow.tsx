@@ -15,7 +15,7 @@ export default function ProductsShow() {
     const [products, setProducts] = useState<Product[]>()
     const [page, setPage] = useState<number>(1)
     const [pagesCount, setPagesCount] = useState<number>(1)
-    const productsPerPage = 8
+    const productsPerPage = 100
     const [clickedPageInput, setClickedPageInput] = useState<boolean>(false)
     const changeFilter = useFilterStore(state => state.changeFilter)
     const unChangeFilter = useFilterStore(state => state.unChangeFilter)
@@ -76,7 +76,7 @@ export default function ProductsShow() {
         <div className='flex flex-col justify-between items-center flex-1   gap-15'>
             {products?.length ? <>
                 <ProductsList products={products as Product[]} />
-                <Pagination page={page} pagesCount={pagesCount} prevPage={prevPage} nextPage={nextPage} clickedPageInput={clickedPageInput} trueClickedPageInput={trueClickedPageInput} changePageInput={changePageInput} />
+                {/* <Pagination page={page} pagesCount={pagesCount} prevPage={prevPage} nextPage={nextPage} clickedPageInput={clickedPageInput} trueClickedPageInput={trueClickedPageInput} changePageInput={changePageInput} /> */}
             </> :
                 <div className=' flex-1 flex items-center justify-center'>
                     <p className='text-lg md:text-xl'>{loding ? 'جاري التحميل...' : 'غير متوفر حالياً'}</p>
