@@ -141,7 +141,10 @@ export const useProductStore = create<ProductState>()(
           updatedProduct.discount !== oldProduct.discount ||
           updatedProduct.quantity !== oldProduct.quantity ||
           updatedProduct.color !== oldProduct.color ||
-          updatedProduct.size !== oldProduct.size;
+          updatedProduct.size !== oldProduct.size ||
+          updatedProduct.movement !== oldProduct.movement ||
+          updatedProduct.waterproof !== oldProduct.waterproof ||
+          updatedProduct.strap_material !== oldProduct.strap_material;
 
         return check;
       },
