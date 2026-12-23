@@ -37,7 +37,26 @@ export default function AddProduct({ closeAddModal }: Props) {
     const resetCategories = useProductFiltersStore(state => state.resetAddProductCategories)
     const dashboardFilter = useProductFiltersStore(state => state.dashboardFilter)
     const addProduct = useProductStore((state) => state.addProduct)
+    const [showGenderModal, setShowGenderModal] = useState<boolean>(false)
+    const [showBrandModal, setShowBrandModal] = useState<boolean>(false)
 
+
+    function toggleModal(genderModalState: boolean, brandModalState: boolean) {
+        if (genderModalState === true) {
+            setShowGenderModal(prev => !prev)
+            setShowBrandModal(false)
+        }
+        else if (brandModalState === true) {
+            setShowBrandModal(prev => !prev)
+            setShowGenderModal(false)
+        }
+
+
+    }
+    function hideModal() {
+        setShowGenderModal(false)
+        setShowBrandModal(false)
+    }
 
     function writeOriginalPrice(e: React.ChangeEvent<HTMLInputElement>) {
         const priceValue: number = Number(e.target.value)
@@ -206,8 +225,8 @@ export default function AddProduct({ closeAddModal }: Props) {
                     </div>
                 </div>
                 <div className="flex gap-3 items-start">
-                    {/* <GenderFilter type='addProduct' />
-                    <BrandFilter type='addProduct' /> */}
+                    <GenderFilter type='addProduct' toggleModal={toggleModal} hideModal={hideModal} showGenderModal={showGenderModal} />
+                    <BrandFilter type='addProduct' toggleModal={toggleModal} hideModal={hideModal} showBrandModal={showBrandModal} />
                 </div>
                 <div className="flex items-center gap-6">
                     <div className="flex flex-col gap-2">
@@ -216,7 +235,7 @@ export default function AddProduct({ closeAddModal }: Props) {
                     </div>
                     <div className="flex flex-col gap-2 flex-1">
                         <label className="">Description</label>
-                        <input  onChange={(e) => setDescription(e.target.value)} className="border border-borders outline-none p-2  rounded-md" />
+                        <input onChange={(e) => setDescription(e.target.value)} className="border border-borders outline-none p-2  rounded-md" />
                     </div>
                 </div>
 
