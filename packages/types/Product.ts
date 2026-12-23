@@ -21,5 +21,5 @@ export type InsertedProductPayload = Omit<Product, "id" | "created_at">;
 
 export type Add_Edit_ProductPayload = Omit<
   Product,
-  "id" | "created_at" | "images"
+  "id" | "created_at"
 >;
