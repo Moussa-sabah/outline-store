@@ -39,12 +39,33 @@ export default function EditProduct({ closeEditModal, product }: Props) {
     const setBrandEdit = useProductFiltersStore(state => state.setBrand_edit)
     const setStatusEdit = useProductFiltersStore(state => state.setStatus_edit)
     const editProduct = useProductStore(state => state.editProduct)
+    const [showGenderModal, setShowGenderModal] = useState<boolean>(false)
+    const [showBrandModal, setShowBrandModal] = useState<boolean>(false)
+    const [movement, setMovement] = useState<string>(product.movement)
+    const [strap_material, setStrapMaterial] = useState<string>(product.strap_material)
+    const [waterproof, setWaterproof] = useState<number>(product.waterproof)
 
     useEffect(() => {
         setGenderEdit(product.gender)
         setBrandEdit(product.brand)
         setStatusEdit(product.status)
     }, [product.brand, product.gender, product.status, setStatusEdit, setBrandEdit, setGenderEdit])
+
+
+    function toggleModal(genderModalState: boolean, brandModalState: boolean) {
+        if (genderModalState === true) {
+            setShowGenderModal(prev => !prev)
+            setShowBrandModal(false)
+        }
+        else if (brandModalState === true) {
+            setShowBrandModal(prev => !prev)
+            setShowGenderModal(false)
+        }
+
+
+    }
+
+
 
     function writeOriginalPrice(e: React.ChangeEvent<HTMLInputElement>) {
         const priceValue: number = Number(e.target.value)
@@ -66,6 +87,13 @@ export default function EditProduct({ closeEditModal, product }: Props) {
             }
         }
 
+    }
+
+    function writeWaterproof(e: React.ChangeEvent<HTMLInputElement>) {
+        const waterproofValue: number = Number(e.target.value)
+        if (waterproofValue >= 0 && waterproofValue <= 10) {
+            setWaterproof(waterproofValue)
+        }
     }
     function writeSize(e: React.ChangeEvent<HTMLInputElement>) {
         const SizeValue: number = Number(e.target.value)
@@ -112,7 +140,7 @@ export default function EditProduct({ closeEditModal, product }: Props) {
     //         return newImagesBtns
     //     }
     //     )
-    //}
+    // }
     // function deleteImage(imgIndex: number) {
     //     if (imagesUrls.length === 1) {
     //         setImagesUrls(prev => {
@@ -164,28 +192,31 @@ export default function EditProduct({ closeEditModal, product }: Props) {
     }
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
-        // const updatedProduct: Add_Edit_ProductPayload = {
-        //     gender,
-        //     brand,
-        //     title: title.trim().replace(/\s+/g, " "),
-        //     description: description.trim().replace(/\s+/g, " "),
-        //     original_price,
-        //     discount,
-        //     final_price,
-        //     color: color_name.trim().replace(/\s+/g, " "),
-        //     size,
-        //     quantity,
-        //     status,
-        // }
+        const updatedProduct: Add_Edit_ProductPayload = {
+            gender,
+            brand,
+            title: title.trim().replace(/\s+/g, " "),
+            description: description.trim().replace(/\s+/g, " "),
+            original_price,
+            discount,
+            final_price,
+            color: color_name.trim().replace(/\s+/g, " "),
+            size,
+            quantity,
+            status,
+            movement,
+            waterproof,
+            strap_material
+        }
 
 
-        // setLoading(true)
-        // const response = await editProduct(updatedProduct, product)
-        // console.log(response.message)
-        // setLoading(false)
-        // if (response.status === 'success') {
-        //     endEditing()
-        // }
+        setLoading(true)
+        const response = await editProduct(updatedProduct, product)
+        console.log(response.message)
+        setLoading(false)
+        if (response.status === 'success') {
+            endEditing()
+        }
     }
 
 
@@ -205,8 +236,8 @@ export default function EditProduct({ closeEditModal, product }: Props) {
                     </div>
                 </div>
                 <div className="flex gap-3 items-start">
-                    {/* <GenderFilter type='editProduct' />
-                    <BrandFilter type='editProduct' /> */}
+                    <GenderFilter type='editProduct' toggleModal={toggleModal} hideModal={() => setShowGenderModal(false)} showGenderModal={showGenderModal} />
+                    <BrandFilter type='editProduct' toggleModal={toggleModal} hideModal={() => setShowBrandModal(false)} showBrandModal={showBrandModal} />
                     <StatusFilter type="editProduct" />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -234,11 +265,21 @@ export default function EditProduct({ closeEditModal, product }: Props) {
                     </div>
                 </div>
                 <div className="flex items-center gap-6">
+                    <div className="flex flex-col gap-2 flex-1 ">
+                        <label >Movement</label>
+                        <input value={movement} onChange={(e) => setMovement(e.target.value)} type="text" required className="border border-borders outline-none p-2  rounded-md" />
+                    </div>
+                    <div className="flex flex-col gap-2 flex-1 ">
+                        <label className="">Waterproof</label>
+                        <input value={waterproof ? waterproof : ''} onChange={(e) => writeWaterproof(e)} type="number" required placeholder="1 - 10" className="border border-borders outline-none p-2  rounded-md" />
+                    </div>
+                    <div className="flex flex-col gap-2 flex-1 ">
+                        <label className="">Strap material</label>
+                        <input value={strap_material} onChange={(e) => setStrapMaterial(e.target.value)} type="text" required placeholder="" className="border border-borders outline-none p-2  rounded-md" />
+                    </div>
 
-
-
-
-
+                </div>
+                <div className="flex items-center gap-6">
                     <div className="flex flex-col gap-2 flex-1 ">
                         <label className="">Color</label>
                         <input value={color_name} onChange={(e) => setColorName(e.target.value)} placeholder="color name" type="text" required className="border border-borders outline-none p-2  rounded-md" />
@@ -255,42 +296,6 @@ export default function EditProduct({ closeEditModal, product }: Props) {
                         <input value={quantity ? quantity : ''} onChange={(e) => writeQuantity(e)} type="number" required placeholder="1 - 500" className="border border-borders outline-none p-2  rounded-md" />
                     </div>
                 </div>
-
-                {/* <div className="flex flex-col gap-3  ">
-                    <div className="flex items-center gap-2  w-fit">
-                        <p>Images</p>
-                        <button disabled={imagesUrls.length === 5} type="button" onClick={addImage} className={`${imagesUrls.length < 5 ? 'hover:opacity-80 cursor-pointer' : 'opacity-50'}`}> <IoMdAddCircle className="text-2xl" /></button>
-                    </div>
-
-
-                    <div className="flex gap-3">
-                        {imagesUrls.map((img, imgIndex) =>
-                            <div key={imgIndex}>
-                                <input onChange={(e) => handleUploadImage(e, imgIndex)} id={`productImage-${imgIndex}`} type="file" className="hidden" />
-                                <label
-                                    onMouseEnter={() => showImageBtns(imgIndex)}
-                                    onMouseLeave={() => hideImageBtns(imgIndex)}
-
-                                    className="relative text-xs w-21 h-21    rounded-md flex ">
-                                    {img ?
-                                        <Image alt="" width={500} height={500} src={img} className=" w-full h-full object-cover rounded-md border border-borders" />
-                                        : <div className=" flex flex-col items-center gap-2  w-full h-full rounded-md justify-center border-dashed border">
-                                            <FontAwesomeIcon icon={faArrowUpFromBracket} className="w-4 h-4" /> Upload file</div>}
-
-                                    {imagesBtns[imgIndex] && <div className="absolute  flex-col gap-2  w-full h-full rounded-md bg-black/30 flex items-center justify-center">
-                                        <label htmlFor={`productImage-${imgIndex}`} className="bg-white px-3 py-0.5 rounded-md cursor-pointer hover:bg-blue-500 hover:text-white ">Choose</label>
-                                        <button onClick={() => deleteImage(imgIndex)} type="button" className="bg-white px-3 py-0.5 rounded-md text-redColor cursor-pointer hover:bg-redColor hover:text-white">remove</button>
-
-                                    </div>}
-                                </label>
-                            </div>
-                        )}
-                    </div>
-
-
-                </div> */}
-
-
 
 
 
