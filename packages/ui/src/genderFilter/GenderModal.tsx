@@ -35,7 +35,7 @@ export default function GenderModal({ type, hideModal }: props) {
   }
   return (
 
-    <div className={`flex flex-col gap-3 p-3 absolute right-0 top-full mt-1 ${mode==='light'?'bg-primary text-white':'bg-white font-semibold text-primary'} shadow-2xl  w-23 rounded-md    z-10`}>
+    <div className={`flex flex-col gap-3 p-3 absolute  top-full mt-1 ${mode==='light'?'bg-primary text-white':'bg-white font-semibold text-primary'} shadow-2xl  w-23 rounded-md    z-10`}>
       <Category show='رجالي' category='men' setCategory={handleGender} />
       <Category show='نسائي' category='women' setCategory={handleGender} />
       <Category show='أطفال' category='kids' setCategory={handleGender} />

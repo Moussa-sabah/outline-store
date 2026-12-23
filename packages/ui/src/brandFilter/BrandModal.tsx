@@ -34,7 +34,7 @@ export default function BrandModal({ type, hideModal }: props) {
 
     return (
 
-        <div className={`shadow-2xl z-10  flex flex-col gap-3 p-3  ${mode === 'light' ? 'bg-primary text-white' : 'bg-white font-semibold text-primary'}  w-26 rounded-md  absolute right-0 top-full mt-1`}>
+        <div className={`shadow-2xl z-10  flex flex-col gap-3 p-3  ${mode === 'light' ? 'bg-primary text-white' : 'bg-white font-semibold text-primary'}  w-26 rounded-md  absolute  top-full mt-1`}>
             <Category category='naviforce' setCategory={handleBrand} />
             <Category category='megir' setCategory={handleBrand} />
         </div>
