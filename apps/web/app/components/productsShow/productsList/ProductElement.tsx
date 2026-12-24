@@ -53,16 +53,16 @@ export default function ProductElement({ product }: Props) {
     }, [setProductImage, getProductImages, product.id])
 
     return (
-        <Link href={`/product-details/${product.id}`} className=" w-full flex flex-col gap-5 border p-3.5 sm:p-4 xl:p-5 rounded-lg relative border-borders">
-           
-                {product.discount !== 0 && <p className="bg-redColor text-white  absolute top-1 left-1 px-2 py-1 text-xs md:text-[13px] flex items-center justify-center font-bold rounded-sm ">{product.discount}%-</p>}
+        <div className=" w-full flex flex-col gap-5    relative ">
 
-                {productImage && <Image width={800} height={800} alt='' className="  w-full  h-30 500:h-35 xs_sm:h-40 sm:h-50 md:h-55 xl:h-60 object-cover rounded-xl" src={productImage} />}
+            {product.discount !== 0 && <p className="bg-redColor text-white  absolute top-1 left-1 px-2 py-1 z-10 text-xs md:text-[13px] flex items-center justify-center font-bold rounded-sm ">{product.discount}%-</p>}
+
+            {productImage && <Link href={`/product-details/${product.id}`}> <Image width={800} height={800} alt='' className="  w-full   object-fill rounded-xl hover:scale-102   transition-all" src={productImage} /></Link>}
 
 
-         
 
-            <div className="flex flex-col gap-2">
+
+            <div className="flex flex-col items-center gap-2">
 
                 <p
                     className="  text-xs sm:text-[13px] lg:text-sm capitalize "> {product.gender === 'women' ? 'نسائي' : product.gender === 'men' ? 'رجالي' : 'أطفال'} / {product.brand}
@@ -80,7 +80,7 @@ export default function ProductElement({ product }: Props) {
             </div>
 
 
-        </Link>
+        </div>
     )
 }
 
